@@ -13,8 +13,8 @@ RED = len(SPANS) - 2  # the Ferrari line is marked in racing red
 NAME, FIRST, LAST = 3, 4, len(SPANS) - 1  # spans: three headers, the name, the skills, the trailer
 
 THEMES = {
-    "light": dict(ink="#1f2328", muted="#59636e", faint="#a4adb6", rule="#d1d9e0", mark="#ffe27a", on="#1f2328"),
-    "dark": dict(ink="#f0f6fc", muted="#9198a1", faint="#5b636d", rule="#30363d", mark="#ffd84d", on="#14110a"),
+    "light": dict(ink="#1f2328", muted="#59636e", faint="#a4adb6", rule="#d1d9e0", page="#ffffff", mark="#ffe27a", on="#1f2328"),
+    "dark": dict(ink="#f0f6fc", muted="#9198a1", faint="#5b636d", rule="#30363d", page="#0d1117", mark="#ffd84d", on="#14110a"),
 }
 
 
@@ -117,6 +117,10 @@ def svg(layout, theme):
     body, w, h = layout()
     c = THEMES[theme]
     on = 100 / len(SPANS)
+    # When GitHub's own theme is set by hand, it rewrites every source with "prefers-color-scheme: dark" to match always. The
+    # phone source is written without that space, so it is left alone and desktops keep the wide image. It can then differ
+    # from the page's theme, so the phone images bring their own background.
+    back = f'<rect x="-8" width="{w+16}" height="{h}" fill="{c["page"]}"/>' if layout is tall else ""
     css = f"""
 @font-face{{font-family:S;src:url(data:font/woff2;base64,{SANS}) format("woff2");font-weight:100 900}}
 @font-face{{font-family:M;src:url(data:font/woff2;base64,{MONO}) format("woff2");font-weight:100 900}}
@@ -131,7 +135,7 @@ svg .on .name{{fill:{c['on']}}}
 @keyframes mark{{0%{{opacity:0}}{on*.08:.2f}%,{on*.96:.2f}%{{opacity:1}}{on*1.04:.2f}%,100%{{opacity:0}}}}
 @media (prefers-reduced-motion:reduce){{.row,.mark{{animation:none}}}}"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 {w+16} {h}" width="{w+16}" height="{h}">'
-            f"<title>Monder, decoded from a network packet</title><style>{css}</style>{body}</svg>\n")
+            f"<title>Monder, decoded from a network packet</title><style>{css}</style>{back}{body}</svg>\n")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 <a href="monder.pcap">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/packet-tall-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="art/packet-tall-dark.svg">
     <source media="(max-width: 600px)" srcset="art/packet-tall-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="art/packet-wide-dark.svg">
     <img src="art/packet-wide-light.svg" width="100%" alt="Monder. I build software. My background is in security. Below, a network packet shown byte by byte and decoded, except for 31 bytes at the end. Mobile: Swift, React Native. Web: TypeScript, React. Backend: Go, Python, Django. Automation: Python, PowerShell. Infrastructure: Azure, Linux, Docker. Security: Sentinel, Wazuh, Scapy. Certified: CySA+, AZ-500. Works at: Revaluar. Off the clock: Cars, Ferrari first.">
   </picture>
 </a>
 
-That is a real packet with valid checksums. [Download it](monder.pcap) and open it in Wireshark, or run `tcpdump -A -r monder.pcap`.
+That is a real packet with valid checksums. [Download it](https://github.com/Tamzeni/Tamzeni/raw/main/monder.pcap) and open it in Wireshark, or run `tcpdump -A -r monder.pcap`.
 
 **One message in it is still hidden.** The port the packet was sent to is the key. If you read it, [email me the last word](mailto:me@tamzeni.com?subject=I%20read%20the%20packet).
 
